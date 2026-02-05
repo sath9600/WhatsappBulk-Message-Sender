@@ -1,0 +1,27 @@
+{
+  "name": "whatsapp-bulk-sender",
+  "version": "1.0.0",
+  "description": "A simple web app to send WhatsApp bulk messages",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server-whatsapp-web.js",
+    "start:twilio": "node server.js",
+    "dev": "nodemon server-whatsapp-web.js"
+  },
+  "keywords": ["whatsapp", "bulk", "messages"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.3.1",
+    "twilio": "^4.19.0",
+    "whatsapp-web.js": "^1.23.0",
+    "qrcode": "^1.5.3",
+    "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
