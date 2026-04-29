@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Bulk Message Sender - WhatsApp Web</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 WhatsApp Bulk Message Sender</h1>
+            <p style="color: rgba(255,255,255,0.9); font-size: 0.9rem; margin-top: 10px;">WhatsApp Web Automation Version</p>
+            <div id="status" class="status">
+                <span class="status-dot"></span>
+                <span id="status-text">Initializing...</span>
+            </div>
+        </header>
+
+        <!-- QR Code Section -->
+        <div id="qrSection" class="card" style="display: none;">
+            <h2>📲 Scan QR Code</h2>
+            <p style="color: #6b7280; margin-bottom: 20px;">
+                Open WhatsApp on your phone → Settings → Linked Devices → Link a Device
+            </p>
+            <div style="text-align: center;">
+                <img id="qrCode" src="" alt="QR Code" style="max-width: 300px; width: 100%; border: 2px solid #e5e7eb; border-radius: 8px; padding: 10px; background: white;">
+            </div>
+            <div style="margin-top: 15px; padding: 12px; background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 4px;">
+                <strong style="color: #92400e;">⚠️ Important:</strong>
+                <p style="color: #92400e; font-size: 0.9rem; margin-top: 5px;">
+                    This uses WhatsApp Web automation which may violate WhatsApp's ToS. Use at your own risk.
+                </p>
+            </div>
+        </div>
+
+        <!-- Message Form -->
+        <div id="messageSection" class="card" style="display: none;">
+            <form id="messageForm">
+                <div class="form-group">
+                    <label for="phoneNumbers">Phone Numbers</label>
+                    <textarea 
+                        id="phoneNumbers" 
+                        name="phoneNumbers" 
+                        rows="6" 
+                        placeholder="Enter phone numbers (one per line) with country code (no + sign)&#10;Example:&#10;1234567890&#10;919876543210&#10;447123456789"
+                        required
+                    ></textarea>
+                    <small class="help-text">Enter one phone number per line with country code (e.g., 919876543210 for India)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        rows="6" 
+                        placeholder="Enter your message here..."
+                        required
+                    ></textarea>
+                    <small class="help-text" id="charCount">0 characters</small>
+                </div>
+
+                <button type="submit" class="btn-primary" id="sendBtn">
+                    <span class="btn-text">Send Messages</span>
+                    <span class="btn-loader" style="display: none;">Sending...</span>
+                </button>
+            </form>
+
+            <button id="logoutBtn" class="btn-secondary" style="margin-top: 15px; width: 100%; padding: 10px; background: #ef4444; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                Disconnect WhatsApp
+            </button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results" style="display: none;">
+            <h2>Results</h2>
+            <div class="results-summary">
+                <div class="result-stat success-stat">
+                    <span class="stat-label">Sent Successfully</span>
+                    <span class="stat-value" id="successCount">0</span>
+                </div>
+                <div class="result-stat error-stat">
+                    <span class="stat-label">Failed</span>
+                    <span class="stat-value" id="errorCount">0</span>
+                </div>
+            </div>
+            <div id="resultsList" class="results-list"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

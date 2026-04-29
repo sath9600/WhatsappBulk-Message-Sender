@@ -1,0 +1,16 @@
+node_modules/
+.env
+.DS_Store
+*.log
+
+# WhatsApp Web session data (contains auth credentials — never commit)
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Local app state
+whatsapp-app.log
+
+# Editor / OS
+.claude/
+.vscode/
+.idea/
