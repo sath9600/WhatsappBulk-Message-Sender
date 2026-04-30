@@ -18,6 +18,17 @@ const io = socketIo(server, {
 
 const PORT = process.env.PORT || 3000;
 
+// Keep the server alive when Puppeteer's Chrome navigates and destroys an
+// execution context mid-operation. These errors are recoverable — the
+// WhatsApp client will reconnect / retry on the next request.
+process.on('uncaughtException', (err) => {
+  console.error('⚠️  Uncaught exception (server stays up):', err.message);
+});
+process.on('unhandledRejection', (reason) => {
+  const msg = reason && reason.message ? reason.message : reason;
+  console.error('⚠️  Unhandled rejection (server stays up):', msg);
+});
+
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
